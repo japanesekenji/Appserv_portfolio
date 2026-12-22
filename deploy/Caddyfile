@@ -1,0 +1,22 @@
+# Serves the built site inside its container. HTTPS is handled in front of it.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	root * /srv/site/current
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	@page path / /index.html
+	@rest not path / /index.html /assets/*
+	header @rest Cache-Control "public, max-age=3600"
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	header @page Cache-Control "no-cache"
+	file_server
+}

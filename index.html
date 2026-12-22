@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AppServ | Run your whole business on one set of records</title>
+    <meta name="description" content="AppServ is an ERP for Philippine businesses. Accounting, stock, selling, point of sale and payroll share one set of records and follow Philippine tax rules." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AppServ" />
+    <meta property="og:title" content="Run your whole business on one set of records" />
+    <meta property="og:description" content="An ERP for Philippine businesses: accounting, stock, selling, point of sale and payroll in one system." />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The AppServ mark as a red solid standing in window light" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      // "js" lets sections wait for their entrance. If the page's script never arrives, take it back and show everything.
+      (function (page) {
+        page.classList.add('js')
+        setTimeout(function () {
+          if (!page.classList.contains('ready')) page.classList.remove('js')
+        }, 5000)
+      })(document.documentElement)
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+
+# The company website, a separate project in /home/deploy/appserv-website. Removing these two blocks takes it offline and
+# changes nothing for the ERP.
+appserv.tech {
+	reverse_proxy appserv-website:80
+}
+
+www.appserv.tech {
+	redir https://appserv.tech{uri} permanent
+}

@@ -1,0 +1,458 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/mona-sans/wght.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+
+/*
+ * AppServ website.
+ *
+ * Paper, ink and one red. The red is the logo's (#e6111a) and is used the way a bookkeeper uses red ink: to mark
+ * the one thing that matters right now. Hairlines come from ledger paper. The moving light comes from a capiz
+ * window, whose square panes are the same grid.
+ *
+ * The --app-* values are the product's own theme tokens, copied from appservinv-frontend/src/index.css, so the
+ * previews look exactly like the software.
+ */
+@theme {
+  --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-app: 'Geist Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+
+  --color-paper: #ffffff;
+  --color-wash: #fafafa;
+  --color-ink: #0c0c0e;
+  --color-ink-2: #5c5c63;
+  --color-ink-3: #808088; /* second line of a headline: large type only */
+  --color-note: #6b6b73; /* the lightest grey for small type, 5.2:1 on paper */
+  --color-rule: #e8e8eb;
+  --color-rule-2: #d2d2d7;
+  --color-red: #e6111a;
+
+  --color-app-bg: oklch(1 0 0);
+  --color-app-canvas: oklch(0.985 0 0);
+  --color-app-fg: oklch(0.145 0 0);
+  --color-app-primary: oklch(0.205 0 0);
+  --color-app-muted: oklch(0.97 0 0);
+  --color-app-dim: oklch(0.53 0 0);
+  --color-app-line: oklch(0.922 0 0);
+  --color-app-input: oklch(0.86 0 0);
+  --color-app-green: oklch(0.64 0.16 152);
+  --color-app-grey: oklch(0.87 0 0);
+  --color-app-success: oklch(0.52 0.14 150);
+  --color-app-success-soft: oklch(0.982 0.018 155.826);
+  --color-app-success-line: oklch(0.925 0.084 155.995);
+  --color-app-warning: oklch(0.55 0.14 60);
+  --color-app-warning-soft: oklch(0.987 0.022 95.277);
+  --color-app-warning-line: oklch(0.924 0.12 95.746);
+  --color-app-danger: oklch(0.505 0.213 27.518);
+  --color-app-danger-soft: oklch(0.971 0.013 17.38);
+  --color-app-danger-line: oklch(0.885 0.062 18.334);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --shadow-window: 0 0 0 1px rgb(12 12 14 / 0.07), 0 1px 2px rgb(12 12 14 / 0.05), 0 18px 40px -16px rgb(12 12 14 / 0.16), 0 60px 100px -40px rgb(12 12 14 / 0.2);
+  --shadow-float: 0 0 0 1px rgb(12 12 14 / 0.06), 0 2px 4px rgb(12 12 14 / 0.05), 0 16px 32px -12px rgb(12 12 14 / 0.2);
+  --shadow-lift: 0 0 0 1px rgb(12 12 14 / 0.07), 0 10px 26px -12px rgb(12 12 14 / 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* A link lands with the headline 8rem from the top, or lower where the section's own space already gives more. */
+    --space: clamp(5.5rem, 11vw, 10.5rem);
+    scroll-padding-top: max(0px, 8rem - var(--space));
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  [id^='app-'],
+  [id^='solution-'] {
+    scroll-margin-top: 6.5rem;
+  }
+  #solutions {
+    scroll-margin-top: min(8rem, var(--space));
+  }
+  ::selection {
+    background: var(--color-red);
+    color: #fff;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* A phone on its side. */
+@custom-variant short (@media (height < 27rem));
+
+/* ---- page frame ---- */
+@utility wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.4vw, 3.5rem);
+}
+@utility section-y {
+  padding-block: var(--space);
+}
+
+/* ---- type ---- */
+@utility display {
+  font-size: clamp(2.7rem, 0.9rem + 6.15vw, 5.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.052em;
+  font-weight: 560;
+}
+@utility headline {
+  font-size: clamp(2.05rem, 1.2rem + 2.9vw, 3.65rem);
+  line-height: 1.04;
+  letter-spacing: -0.044em;
+  font-weight: 540;
+}
+@utility title {
+  font-size: clamp(1.2rem, 1.08rem + 0.4vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  font-weight: 560;
+}
+@utility lede {
+  font-size: clamp(1.075rem, 1rem + 0.36vw, 1.3rem);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+}
+/* Records are set in the product's typeface: Mona Sans slashes its tabular zeros, which is noisy in a ledger. */
+@utility figures {
+  font-family: var(--font-app);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* The product's own typography, inside every preview. */
+@utility app {
+  font-family: var(--font-app);
+  font-size: 0.875rem;
+  line-height: 1.43;
+  letter-spacing: 0;
+  color: var(--color-app-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ledger convention: one rule above a total, two below it. */
+@utility total-rule {
+  border-top: 1px solid currentColor;
+  border-bottom: 3px double currentColor;
+}
+
+/* ---- reveal on scroll ---- (only once scripts run, so the page is complete without them) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--y, 22px), 0);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 1.1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+/* A line of type that rises out of its own baseline. */
+[data-line] {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.05em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+[data-line] > span {
+  display: block;
+}
+.js [data-line] > span {
+  transform: translate3d(0, 112%, 0);
+  transition: transform 1.15s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-in] > [data-line] > span {
+  transform: none;
+}
+/* A rule that draws itself from the left. */
+[data-rule] {
+  height: 1px;
+  background: var(--color-rule);
+  transform-origin: left;
+}
+.js [data-rule] {
+  transform: scaleX(0);
+  transition: transform 1.4s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-rule][data-in] {
+  transform: none;
+}
+
+.settled [data-reveal],
+.settled [data-line] > span,
+.settled [data-rule] {
+  transition-delay: min(var(--d, 0ms), 280ms);
+}
+/* The top of the page enters with its first paint and waits for no script. */
+@starting-style {
+  .js [data-reveal][data-now] {
+    opacity: 0;
+    transform: translate3d(0, var(--y, 22px), 0);
+  }
+  .js [data-now] > [data-line] > span {
+    transform: translate3d(0, 112%, 0);
+  }
+}
+
+/* ---- links and buttons ---- */
+@utility arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 560;
+  letter-spacing: -0.012em;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  padding-bottom: 2px;
+  transition: background-size 0.5s var(--ease-out);
+  & svg {
+    transition: transform 0.5s var(--ease-out);
+  }
+  &:hover {
+    background-size: 100% 1px;
+  }
+  &:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  50% {
+    transform: rotate(90deg) scale(0.72);
+  }
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@utility animate-float {
+  animation: float 8s var(--ease-in-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* ---- product previews ---- */
+@keyframes app-screen {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}
+.app-screen {
+  animation: app-screen 0.45s var(--ease-out);
+}
+/* The torn edge of a receipt: a row of small teeth along the bottom. */
+.paper-cut {
+  --tooth: 8px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #0000 0 0, #000 0 90deg, #0000 0) 50% 100% / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  mask-composite: add;
+}
+@keyframes scan-line {
+  0%,
+  100% {
+    top: 18%;
+  }
+  50% {
+    top: 80%;
+  }
+}
+.scan-line {
+  top: 50%;
+  animation: scan-line 3.4s var(--ease-in-out) infinite;
+}
+
+/* ---- the one-sale demo ---- */
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.55em, 0);
+    color: var(--color-red);
+  }
+  35% {
+    opacity: 1;
+    transform: none;
+    color: var(--color-red);
+  }
+}
+.ink-in {
+  animation: ink-in 1.9s var(--ease-out);
+}
+@keyframes cart-line {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+.cart-line {
+  animation: cart-line 0.35s var(--ease-out);
+}
+
+/* ---- small pictures that build themselves when their cell comes into view ---- */
+.grow-up {
+  transform-origin: bottom;
+}
+.grow-right {
+  transform-origin: left;
+}
+.grow-up,
+.grow-right,
+.pop {
+  transition:
+    transform 0.9s var(--ease-out),
+    opacity 0.6s ease;
+}
+.draw {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1.4s var(--ease-out);
+}
+.js [data-reveal]:not([data-in]) .grow-up {
+  transform: scaleY(0);
+}
+.js [data-reveal]:not([data-in]) .grow-right {
+  transform: scaleX(0);
+}
+.js [data-reveal]:not([data-in]) .pop {
+  transform: scale(0.4);
+  opacity: 0;
+}
+.js [data-reveal]:not([data-in]) .draw {
+  stroke-dashoffset: 1;
+}
+@keyframes bubble {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+.bubble {
+  animation: bubble 0.55s var(--ease-out);
+}
+
+/* ---- the film ---- The player is one column as wide as the picture, which is as large as the window allows. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+/* The scrollbar keeps its place, so the page behind does not shift. In full screen the film needs that strip too. */
+html:has(dialog[open]):not(:has(:fullscreen)) {
+  scrollbar-gutter: stable;
+}
+.film {
+  --pad: clamp(1.25rem, 4.4vw, 3.5rem);
+  --top: 3.5rem;
+  --line: 1.75rem;
+  --foot: 3rem;
+  --rest: 1.25rem;
+  --wide: min(100vw - 2 * var(--pad), (100dvh - var(--top) - var(--line) - var(--foot) - var(--rest)) * var(--ratio));
+}
+@media (height < 44rem) {
+  .film {
+    --top: 2.75rem;
+    --line: 1.5rem;
+    --foot: 2.75rem;
+    --rest: 0.75rem;
+  }
+}
+@media (height < 27rem) {
+  .film {
+    --top: 0.5rem;
+    --rest: 0rem;
+  }
+}
+.film-column {
+  width: max(var(--wide), min(100vw - 2 * var(--pad), 22rem));
+}
+.film-frame {
+  width: var(--wide);
+  aspect-ratio: var(--ratio);
+  margin-inline: auto;
+}
+/* The input is a star's width longer than its line, so the star is always where the pointer is. */
+.film-range {
+  appearance: none;
+}
+.film-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1.5rem;
+}
+.film-range::-moz-range-thumb {
+  width: 1rem;
+  height: 1.5rem;
+  border: 0;
+}
+
+/* Below the desktop width the contact banner sits under the form. The wall fades in there; the mark stays solid. */
+@media (width < 64rem) {
+  .banner-fade {
+    --at: 52%;
+    --wide: 52%;
+    mask-image: linear-gradient(#0000, #000 45%), radial-gradient(var(--wide) 52% at var(--at) 42%, #000 62%, #0000);
+  }
+}
+@media (40rem <= width < 64rem) {
+  .banner-fade {
+    --at: 75%;
+    --wide: 26%;
+  }
+}
+
+/* Without scripts the mission and the plan are simply black. */
+html:not(.js) .word,
+html:not(.js) .dim {
+  opacity: 1 !important;
+}

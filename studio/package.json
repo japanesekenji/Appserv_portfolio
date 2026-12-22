@@ -1,0 +1,1 @@
+{"name":"appserv-studio","private":true,"type":"module","description":"3D still lifes and brand renders for the AppServ website","dependencies":{"three":"^0.188.0","three-gpu-pathtracer":"^0.0.31","three-mesh-bvh":"^0.10.1","vite":"^8.4.5"},"devDependencies":{"playwright-core":"^1.66.1"}}

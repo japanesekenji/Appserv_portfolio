@@ -5,10 +5,9 @@ The company website for AppServ: one page, light mode, with working previews of 
 ## Before launch
 
 1. Set up a mailbox for hello.appserv@appserv.tech. On 22 December 2026 the domain's DNS said that it accepts no email (`MX 0 .`), so messages to that address bounce until the mail records change.
-2. Put the real web address in [src/config/site.ts](src/config/site.ts). It is a placeholder ending in `.example`, and the build warns you until it changes.
-3. Decide where demo requests go. Set `VITE_CONTACT_ENDPOINT` in a `.env` file to a form service or your own API that accepts JSON. Until then, the form opens the visitor's email app with the message filled in.
-4. Read the services and the questions in [src/content.ts](src/content.ts) and confirm that they match what you offer, above all what the answers say about the call.
-5. Ask a native speaker to check the Tagalog, Taglish and Cebuano lines in [src/sections/Assistant.tsx](src/sections/Assistant.tsx).
+2. Decide where demo requests go. Set `VITE_CONTACT_ENDPOINT` in a `.env` file to a form service or your own API that accepts JSON. Until then, the form opens the visitor's email app with the message filled in.
+3. Read the services and the questions in [src/content.ts](src/content.ts) and confirm that they match what you offer, above all what the answers say about the call.
+4. Ask a native speaker to check the Tagalog, Taglish and Cebuano lines in [src/sections/Assistant.tsx](src/sections/Assistant.tsx).
 
 ## Run and build
 
@@ -20,7 +19,15 @@ The company website for AppServ: one page, light mode, with working previews of 
 | `npm run preview` | Serves `dist/` at http://localhost:5181 |
 | `npm run check:figures` | Proves that every sample figure on the page adds up |
 
-Upload the contents of `dist/` to publish. Once the real address is set, the build also writes the canonical link, `robots.txt` and `sitemap.xml`.
+The address in `src/config/site.ts` goes into the canonical link, `robots.txt` and `sitemap.xml`.
+
+## Publish
+
+The site is live at https://appserv.tech since 22 December 2026, on the same server as the ERP but in a container of its own. On the server, `~/appserv-website/` holds `docker-compose.yml` and `Caddyfile` (copies of the ones in `deploy/`) and `site/`, with one folder for each release and a link named `current`.
+
+To publish a change: run `npm run build`, copy the contents of `dist/` into a new folder in `site/`, then point the link at it with `ln -sfn <folder> current`. Nothing needs a restart. To go back, point the link at the older folder.
+
+The ERP's Caddy holds ports 80 and 443 and forwards appserv.tech to this container. The lines in `deploy/proxy.caddy` were added to the end of `deploy/hostinger/Caddyfile` in the ERP's folder on the server. They are not in the ERP's repository yet, so keep them when that file changes there.
 
 ## Where things are
 

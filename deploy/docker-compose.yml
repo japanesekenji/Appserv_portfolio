@@ -1,0 +1,16 @@
+# The website in a container of its own, next to the ERP on the same server. It publishes no port: the ERP's Caddy
+# holds 80 and 443, gets the certificate, and forwards appserv.tech here (deploy/proxy.caddy).
+name: appserv-website
+services:
+  # Keep this name unique: it is also the address on the shared network, where the ERP already has a `web` and a `caddy`.
+  appserv-website:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv/site:ro
+    networks: [erp]
+networks:
+  erp:
+    name: appservinv_default
+    external: true

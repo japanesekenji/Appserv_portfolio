@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { useState } from 'react';
 
+import { openAnswers } from '@/answers/open';
 import { ButtonLink } from '@/components/Button';
 import { Headline, Rise } from '@/components/type';
 import { FAQ } from '@/content';
@@ -15,10 +16,13 @@ export function Faq() {
           <Rise as="p" delay={160} className="lede mt-6 max-w-[27rem] text-ink-2">
             Every business starts from a different place. Have a call with us and we will plan your start together.
           </Rise>
-          <Rise delay={240} className="mt-8">
+          <Rise delay={240} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <ButtonLink href="#contact" tone="line" arrow>
               Book a call
             </ButtonLink>
+            <button type="button" aria-haspopup="dialog" onClick={openAnswers} className="arrow-link">
+              Type your own question
+            </button>
           </Rise>
         </div>
         <div>

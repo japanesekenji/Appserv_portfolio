@@ -27,7 +27,8 @@ const COLUMNS: [string, [string, string][]][] = [
 export function Footer() {
   return (
     <footer className="border-t border-rule">
-      <div className="wrap py-16 lg:py-20">
+      {/* The space at the end keeps the Quick answers button off the last lines. */}
+      <div className="wrap pb-24 pt-16 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.35fr_2fr] lg:gap-16">
           <div>
             <Lockup className="h-9 w-auto text-red" title="AppServ" />

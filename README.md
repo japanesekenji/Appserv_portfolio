@@ -18,6 +18,7 @@ The company website for AppServ: one page, light mode, with working previews of 
 | `npm run build` | Checks types, builds, and writes the finished page to `dist/` |
 | `npm run preview` | Serves `dist/` at http://localhost:5181 |
 | `npm run check:figures` | Proves that every sample figure on the page adds up |
+| `npm run check:answers` | Asks Quick answers 319 questions and checks what it says |
 
 The address in `src/config/site.ts` goes into the canonical link, `robots.txt` and `sitemap.xml`.
 
@@ -35,11 +36,22 @@ The ERP's Caddy holds ports 80 and 443 and forwards appserv.tech to this contain
 | --- | --- |
 | `src/content.ts` | Apps, solutions, services, roadmap, values, questions |
 | `src/sections/` | One file for each section, with its headline and text |
+| `src/answers/` | Quick answers: the button in the corner and what it knows |
 | `src/product/` | The product previews, their sample data and the shared set of books |
 | `src/components/Film.tsx` | The "Watch the film" button and its player |
 | `src/index.css` | Colours, type sizes, spacing and motion |
 | `brand/` | Logos, 3D renders, social images, product screenshots and the film |
 | `studio/` | The scripts that made everything in `brand/` |
+
+## Quick answers
+
+The button in the corner opens a panel that answers typed questions in English or Taglish. It is not an AI: it finds the closest prepared answer and shows it word for word. It runs in the visitor's browser, so it costs nothing per question and sends nothing anywhere.
+
+- **To change or add an answer**, edit `src/answers/answers.ts`. The eight answers it shares with the questions section are in `src/content.ts`.
+- **To teach it a new way of asking**, add the question to `asks` in the same file, the way people type it. For a word it does not know, add the word to its group in `src/answers/words.ts`.
+- **To see what it would say**, run `npm run check:answers -- "magkano po ito"`. Without a question, it runs all the checks.
+
+You cannot see what visitors ask, because nothing is sent. When it has no answer, it offers to email the question to the address in `src/config/site.ts`, so those emails show what to add next.
 
 ## What is real and what is sample
 

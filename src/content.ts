@@ -79,13 +79,14 @@ export const VALUES: { name: string; line: string }[] = [
   { name: 'Results over promises', line: 'We judge our work by what is deployed and working for clients.' },
 ];
 
-export const FAQ: { q: string; a: string }[] = [
-  { q: 'When can we start using AppServ?', a: 'Have a call with us and we will set the date together. We look at how your business runs today, agree on what to set up first, and plan the move around your busy days.' },
-  { q: 'What happens on the call?', a: 'You take us through one order, from the quotation to the deposit. We follow the same order in AppServ, screen by screen, and answer your questions along the way.' },
-  { q: 'Is AppServ already in use?', a: 'Yes. Organizations run their daily work on it, and we keep improving it: another big patch is planned for January to March 2027. On the call you see the same system they use.' },
-  { q: 'How much does it cost?', a: 'It depends on the size of your team and the apps you need, so we work out the price with you on a call. The commitment behind it is fixed: a standard ERP at a price small and growing businesses can afford.' },
-  { q: 'Does it handle BIR forms?', a: 'Yes. AppServ prepares thirteen BIR forms, including 2307, 2550Q and 1702-RT, plus DAT files such as SLS, SLP and SAWT. You review them and file them yourself, and any figure opens the documents behind it.' },
-  { q: 'Can we keep using our spreadsheets?', a: 'You can bring them in. Items, customers, suppliers and opening balances import from spreadsheets, and reports export back out. Have your files with you on the call and we will plan the move together.' },
-  { q: 'Will the assistant really understand Taglish?', a: 'That is the plan for April to September 2027. We are building it to answer questions and take instructions in Tagalog, Taglish and other Philippine languages. The assistant section on this page shows the kind of requests it is being made for.' },
-  { q: 'Do we need our own server?', a: 'Tell us on the call what you already have, and we will help you set up the right one. A hosted service, where you sign up and start working, is planned for October to December 2027.' },
+/** The questions section. Quick answers (src/answers) uses the same words, found by `id`. */
+export const FAQ: { id: string; q: string; a: string }[] = [
+  { id: 'start', q: 'When can we start using AppServ?', a: 'Have a call with us and we will set the date together. We look at how your business runs today, agree on what to set up first, and plan the move around your busy days.' },
+  { id: 'call', q: 'What happens on the call?', a: 'You take us through one order, from the quotation to the deposit. We follow the same order in AppServ, screen by screen, and answer your questions along the way.' },
+  { id: 'in-use', q: 'Is AppServ already in use?', a: 'Yes. Organizations run their daily work on it, and we keep improving it: another big patch is planned for January to March 2027. On the call you see the same system they use.' },
+  { id: 'price', q: 'How much does it cost?', a: 'It depends on the size of your team and the apps you need, so we work out the price with you on a call. The commitment behind it is fixed: a standard ERP at a price small and growing businesses can afford.' },
+  { id: 'bir', q: 'Does it handle BIR forms?', a: 'Yes. AppServ prepares thirteen BIR forms, including 2307, 2550Q and 1702-RT, plus DAT files such as SLS, SLP and SAWT. You review them and file them yourself, and any figure opens the documents behind it.' },
+  { id: 'spreadsheets', q: 'Can we keep using our spreadsheets?', a: 'You can bring them in. Items, customers, suppliers and opening balances import from spreadsheets, and reports export back out. Have your files with you on the call and we will plan the move together.' },
+  { id: 'assistant', q: 'Will the assistant really understand Taglish?', a: 'That is the plan for April to September 2027. We are building it to answer questions and take instructions in Tagalog, Taglish and other Philippine languages. The assistant section on this page shows the kind of requests it is being made for.' },
+  { id: 'server', q: 'Do we need our own server?', a: 'Tell us on the call what you already have, and we will help you set up the right one. A hosted service, where you sign up and start working, is planned for October to December 2027.' },
 ];

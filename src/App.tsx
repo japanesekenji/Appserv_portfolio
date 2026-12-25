@@ -1,6 +1,7 @@
 import { domAnimation, LazyMotion } from 'motion/react';
 import { Suspense } from 'react';
 
+import { QuickAnswers } from './answers/QuickAnswers';
 import { Footer } from './components/Footer';
 import { Nav } from './components/Nav';
 import { Apps } from './sections/Apps';
@@ -38,6 +39,7 @@ export function App() {
         ))}
       </main>
       <Footer />
+      <QuickAnswers />
     </LazyMotion>
   );
 }

@@ -436,6 +436,22 @@ html:has(dialog[open]):not(:has(:fullscreen)) {
   border: 0;
 }
 
+/* ---- quick answers ---- A sheet on a phone, a card in the corner from 40rem. The script sets --lift and --room. */
+.answers {
+  bottom: var(--lift, 0px);
+  height: min(var(--room, 100dvh) - 2.5rem, 38rem);
+}
+.answers [data-log] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule-2) transparent;
+}
+@media (width >= 40rem) {
+  .answers {
+    bottom: calc(1.5rem + var(--lift, 0px));
+    height: min(var(--room, 100dvh) - 3rem, 38rem);
+  }
+}
+
 /* Below the desktop width the contact banner sits under the form. The wall fades in there; the mark stays solid. */
 @media (width < 64rem) {
   .banner-fade {
